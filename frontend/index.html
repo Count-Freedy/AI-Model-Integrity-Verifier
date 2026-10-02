@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Model Integrity Verifier | Zero-Trust Web3 MLOps Gateway</title>
+  <meta name="description" content="Decentralized cryptographic verification protocol to protect AI model supply chains against weight tampering and model poisoning.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Header / Navbar -->
+    <header class="header-nav">
+      <div class="brand">
+        <div class="brand-icon">🛡️</div>
+        <div>
+          <div style="display: flex; align-items: center;">
+            <h1 class="brand-title">AI Model Integrity Verifier</h1>
+            <span class="brand-badge">Zero-Trust Web3</span>
+          </div>
+          <p style="font-size: 0.8rem; color: var(--text-muted);">MLOps Cryptographic Supply Chain Security Gateway</p>
+        </div>
+      </div>
+
+      <div class="header-status">
+        <div class="status-pill" id="node-status-pill">
+          <span class="pulse-dot"></span>
+          <span>Connecting to Blockchain Node...</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Stat Metrics Row -->
+    <section class="grid-3col">
+      <div class="stat-card">
+        <div class="stat-label">Smart Contract Registry</div>
+        <div class="stat-value" id="stat-contract-address">0x5FbD...aa3</div>
+        <div class="stat-sub">ModelRegistry.sol (EVM)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Immutable State Block</div>
+        <div class="stat-value" id="stat-block-number">#5</div>
+        <div class="stat-sub">Local Hardhat Ledger</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Registered AI Models</div>
+        <div class="stat-value" id="stat-total-models">4</div>
+        <div class="stat-sub">Cryptographically Anchored</div>
+      </div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav class="nav-tabs" aria-label="Dashboard Navigation">
+      <button class="tab-btn active" data-target="panel-verify" id="tab-btn-verify">
+        <span>🛡️</span>
+        <span>Verify Model Integrity</span>
+      </button>
+      <button class="tab-btn" data-target="panel-register" id="tab-btn-register">
+        <span>📝</span>
+        <span>Register New Model</span>
+      </button>
+      <button class="tab-btn" data-target="panel-explorer" id="tab-btn-explorer">
+        <span>⛓️</span>
+        <span>On-Chain Explorer</span>
+      </button>
+      <button class="tab-btn" data-target="panel-simulator" id="tab-btn-simulator">
+        <span>⚡</span>
+        <span>Attack Simulator</span>
+      </button>
+    </nav>
+
+    <!-- PANEL 1: VERIFY MODEL -->
+    <main class="view-panel active" id="panel-verify">
+      <div class="hero-card">
+        <h2 class="hero-title">Zero-Trust Pre-Deployment Verification</h2>
+        <p class="hero-desc">
+          Before deploying weights into GPU memory, stream your local AI model file (`.pt`, `.h5`, `.safetensors`, `.onnx`). The gatekeeper calculates its SHA-256 hash in $O(1)$ constant RAM and verifies it against the immutable blockchain registry.
+        </p>
+      </div>
+
+      <div class="grid-2col">
+        <!-- Verification Form Box -->
+        <div class="card-box">
+          <div class="card-box-header">
+            <h3 class="box-title"><span>🔍</span> Submit Weights for Verification</h3>
+          </div>
+
+          <form id="verify-form">
+            <div class="form-group">
+              <label class="form-label" for="verify-model-id">Model Identifier</label>
+              <input type="text" id="verify-model-id" class="form-input" placeholder="e.g. llama-3-8b-prod-1790960915" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Model Weight Artifact (.pt / .h5 / .safetensors)</label>
+              <div class="dropzone" id="verify-dropzone">
+                <div class="dropzone-icon">📥</div>
+                <div class="dropzone-text">Click or drag & drop model weight file here</div>
+                <div class="dropzone-hint">Streams in 4MB chunks &bull; Zero RAM overflow &bull; Up to 50GB+</div>
+                <input type="file" id="verify-file-input" style="display: none;">
+                <div class="file-chosen-badge" id="verify-file-badge" style="display: none;"></div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-primary" id="btn-verify-submit">
+              <span>🛡️</span>
+              <span>Execute Cryptographic Verification</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Verification Results Box -->
+        <div class="card-box">
+          <div class="card-box-header">
+            <h3 class="box-title"><span>📊</span> Verification Telemetry & Proof</h3>
+          </div>
+
+          <div id="verify-result" class="result-container">
+            <!-- Dynamic Result Card rendered by app.js -->
+          </div>
+
+          <div id="verify-placeholder" style="text-align: center; padding: 48px 20px; color: var(--text-muted);">
+            <div style="font-size: 38px; margin-bottom: 12px; opacity: 0.6;">⏳</div>
+            <p>Awaiting model submission to run zero-trust integrity verification against the blockchain registry.</p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- PANEL 2: REGISTER MODEL -->
+    <section class="view-panel" id="panel-register">
+      <div class="hero-card">
+        <h2 class="hero-title">Immutable Model Anchoring</h2>
+        <p class="hero-desc">
+          Publish a newly trained model to the blockchain source of truth. The gatekeeper hashes the weights and executes an authorized smart contract transaction to store the official SHA-256 checksum.
+        </p>
+      </div>
+
+      <div class="grid-2col">
+        <div class="card-box">
+          <div class="card-box-header">
+            <h3 class="box-title"><span>✍️</span> Register Model Weights</h3>
+          </div>
+
+          <form id="register-form">
+            <div class="form-group">
+              <label class="form-label" for="register-model-id">Unique Model ID</label>
+              <input type="text" id="register-model-id" class="form-input" placeholder="e.g. resnet50-production-v1" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Model Weights File</label>
+              <div class="dropzone" id="register-dropzone">
+                <div class="dropzone-icon">📤</div>
+                <div class="dropzone-text">Click or drag & drop model weights to anchor</div>
+                <div class="dropzone-hint">Computes SHA-256 & mines transaction on-chain</div>
+                <input type="file" id="register-file-input" style="display: none;">
+                <div class="file-chosen-badge" id="register-file-badge" style="display: none;"></div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-primary" id="btn-register-submit">
+              <span>🚀</span>
+              <span>Sign & Broadcast Registration Transaction</span>
+            </button>
+          </form>
+        </div>
+
+        <div class="card-box">
+          <div class="card-box-header">
+            <h3 class="box-title"><span>🧾</span> Blockchain Mined Receipt</h3>
+          </div>
+
+          <div id="register-result" class="result-container">
+            <!-- Dynamic registration card rendered by app.js -->
+          </div>
+
+          <div style="text-align: center; padding: 48px 20px; color: var(--text-muted);">
+            <div style="font-size: 38px; margin-bottom: 12px; opacity: 0.6;">📦</div>
+            <p>Upload a model to mine an immutable cryptographic proof on the smart contract registry.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 3: ON-CHAIN EXPLORER -->
+    <section class="view-panel" id="panel-explorer">
+      <div class="card-box">
+        <div class="card-box-header">
+          <h3 class="box-title"><span>⛓️</span> Decentralized Model Registry Catalog</h3>
+          <button class="btn-secondary" onclick="fetchModelCatalog()"><span>🔄</span> Refresh Ledger</button>
+        </div>
+
+        <div class="table-container">
+          <table class="model-table">
+            <thead>
+              <tr>
+                <th>Model Identifier</th>
+                <th>Authoritative SHA-256 Hash</th>
+                <th>Registrar Address</th>
+                <th>Version & Timestamp</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="models-table-body">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 4: ATTACK SIMULATOR -->
+    <section class="view-panel" id="panel-simulator">
+      <div class="attack-box">
+        <h3 class="attack-title"><span>⚡</span> Live Model Poisoning Attack Simulator</h3>
+        <p style="color: var(--text-secondary); margin-bottom: 20px;">
+          Simulate a real-world MLOps supply chain attack: Register an authentic model on the blockchain, inject a 1-byte backdoor perturbation into the weights, and observe the zero-trust gatekeeper automatically intercept and block the poisoned model with a <code>403 Forbidden</code> alert.
+        </p>
+
+        <button class="btn-primary btn-danger" style="max-width: 400px;" onclick="simulateAttack('register_and_verify')">
+          <span>🚨</span>
+          <span>Execute Supply-Chain Poisoning Attack Simulation</span>
+        </button>
+
+        <div id="sim-status" style="margin-top: 16px;"></div>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

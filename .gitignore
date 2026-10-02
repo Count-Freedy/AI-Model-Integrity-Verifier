@@ -1,0 +1,52 @@
+# ==============================================================================
+# AI Model Integrity Verifier - Git Ignore Configuration
+# ==============================================================================
+
+# Node.js & Hardhat
+node_modules/
+*/node_modules/
+blockchain/node_modules/
+blockchain/artifacts/
+blockchain/cache/
+package-lock.json
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Python & Virtual Environments
+venv/
+*/venv/
+.venv/
+*/.venv/
+env/
+ENV/
+__pycache__/
+*/__pycache__/
+*/**/__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment Variables & Secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Temporary artifacts & Sample testing models (optional large binary weights)
+sample_models/*.pt
+sample_models/*.h5
+sample_models/*.bin
+sample_models/*.safetensors
+!sample_models/.gitkeep
+
+# IDE & OS specific files
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
