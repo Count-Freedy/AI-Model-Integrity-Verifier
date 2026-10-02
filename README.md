@@ -316,5 +316,5 @@ Keep these talking points in mind for examiners and reviewers:
 
 ---
 
-## 📄 License
-This project is open-source software licensed under the [MIT License](LICENSE).
+## 📄 Author
+This project is open-source software made by Kunal Kumar
